@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Neon Dash v2.0</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="gameCanvas"></canvas>
+    
+    <div id="ui">
+        <div class="hud">
+            <strong>Neon Dash</strong> | 
+            <span style="color:#ff0; text-shadow: 0 0 5px #ff0;">Best: <span id="highScoreDisplay">0</span></span> | 
+            Score: <span id="distanceScore">0</span> | 
+            Mode: <span id="currentMode">Cube</span> | 
+            <span id="difficultyLevel">Easy</span> |
+            
+            <label style="margin-left: 10px; color: #0ff;">🎵 Track:</label>
+            <select id="musicSelect" onchange="changeMusic()" style="background: #112; color: #0ff; border: 1px solid #0ff; padding: 2px; pointer-events: auto; cursor: pointer;">
+                <option value="1">Track 1</option>
+                <option value="2">Track 2</option>
+                <option value="3">Track 3</option>
+                <option value="0">Off</option>
+            </select>
+        </div>
+        <div class="controls-hint">Space/Click/Tap: Jump/Fly | R: Restart | S: Skin | E: Editor</div>
+    </div>
+
+    <div id="gameOver" class="hidden">
+        <h1>CRASHED</h1>
+        <h2 id="newHighScoreText" class="hidden" style="color: #ff0; text-shadow: 0 0 15px #ff0; margin-top: -10px;">🏆 NEW HIGH SCORE! 🏆</h2>
+        <p>Score: <span id="finalDistance">0</span></p>
+        <p style="color: #aaa;">Best Score: <span id="bestDistance">0</span></p>
+        <button onclick="resetGame()">Try Again (R)</button>
+    </div>
+
+    <div id="editorUI" class="hidden">
+        <h2>Level Editor</h2>
+        <select id="obsSelect">
+            <option value="spike">Spike</option>
+            <option value="block">Tall Block</option>
+            <option value="pad">Jump Pad</option>
+            <option value="ring">Jump Ring</option>
+            <option value="portalShip">Ship Portal</option>
+            <option value="portalWave">Wave Portal</option>
+            <option value="portalCube">Cube Portal</option>
+            <option value="bossWheel">Boss: Spike Wheel</option>
+        </select>
+        <button onclick="saveLevel()">Save</button>
+        <button onclick="loadLevel()">Load</button>
+        <button onclick="clearEditor()">Clear</button>
+        <p>Click grid to place/remove. Press E to test.</p>
+    </div>
+
+    <script src="levelGenerator.js"></script>
+    <script src="music.js"></script>
+    <script src="editor.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
